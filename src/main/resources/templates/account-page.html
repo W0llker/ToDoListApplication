@@ -2,7 +2,7 @@
 <html xmlns:th="http://www.thymeleaf.org">
 <head>
     <title>ToDo List</title>
-    <link href="/css/main-page.css" rel="stylesheet">
+    <link href="/static/account-page.css" rel="stylesheet">
 </head>
 <body>
 <div class="page-wrapper">
@@ -16,7 +16,7 @@
             </div>
         </div>
         <div class="filter-container">
-            <form th:with="filter=${#strings.toLowerCase(param.filter)}" class="filter-form" action="/home"
+            <form th:with="filter=${#strings.toLowerCase(param.filter)}" class="filter-form" action="/account"
                   method="get">
                 <div class="filter-form__input">
                     <input th:checked="${filter!='done' and filter!='active'}" type="radio" id="filter-form__status_all"
@@ -39,8 +39,8 @@
         </div>
 
 
-        <div th:with="isRecordEmpty=${records == null or records.isEmpty()}" class="records-container">
-            <div th:if="isRecordEmpty" th:switch="${#strings.toLowerCase(param.filter)}" class="hint">
+        <div th:with="isRecordEmpty=${records == null || records.isEmpty()}" class="records-container">
+            <div th:if="${isRecordEmpty}" th:switch="${#strings.toLowerCase(param.filter)}" class="hint">
                 <span th:case="'active'">There are no active tasks!</span>
                 <span th:case="'done'">There are no done tasks!</span>
                 <span th:case="*">There are no tasks at all, try to add new one</span>
@@ -48,12 +48,13 @@
 
             <div th:if="${!isRecordEmpty}" th:each="record : ${records}" class="record">
                 <div class="record__title">
-                    <span th:classappend="${record.status == 'DONE' ? 'record__title_strikethrough' : ''}"
+                    <span th:classappend="${record.status.name() == 'DONE' ? 'record__title_strikethrough' : ''}"
                           th:text="${record.title}"></span>
                 </div>
                 <div class="record__controls">
 
-                    <form th:if="${record.status == 'ACTIVE'}" class="record__controls-form" action="/make-record-done"
+                    <form th:if="${record.status.name() == 'ACTIVE'}" class="record__controls-form"
+                          action="/account/make-record-done"
                           method="post">
                         <input th:value="${record.id}" type="hidden" name="id">
                         <input th:value="${#strings.toLowerCase(param.filter)}" type="hidden" name="filter">
@@ -72,7 +73,7 @@
                             </svg>
                         </button>
                     </form>
-                    <form class="record__controls-form" action="delete-record" method="post">
+                    <form class="record__controls-form" action="/account/delete-record" method="post">
                         <input th:value="${record.id}" type="hidden" name="id">
                         <input th:value="${#strings.toLowerCase(param.filter)}" type="hidden" name="filter">
                         <button type="submit" class="button_type_close">
@@ -87,7 +88,7 @@
         </div>
 
         <div class="management-container">
-            <form action="/add-record" method="post" class="management-form">
+            <form action="/account/add-record" method="post" class="management-form">
                 <input type="text" name="title" placeholder="What needs to be done..." class="management-form__input">
                 <button type="submit" class="management-form__button">Add Record</button>
             </form>
