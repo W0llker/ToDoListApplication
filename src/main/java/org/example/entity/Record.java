@@ -22,6 +22,10 @@ public class Record {
     @Enumerated(EnumType.STRING)
     public RecordStatus status;
 
+    @ManyToOne
+    @JoinColumn(name = "user_id")
+    private User user;
+
 //    @CreatedDate
 //    @Temporal(TemporalType.TIMESTAMP)
 //    private Date createDate;
@@ -29,7 +33,8 @@ public class Record {
     public Record() {
     }
 
-    public Record(String title) {
+    public Record(String title, User user) {
+        this.user = user;
         this.title = title;
         this.status = RecordStatus.ACTIVE;
     }
@@ -56,5 +61,13 @@ public class Record {
 
     public void setTitle(String title) {
         this.title = title;
+    }
+
+    public User getUser() {
+        return user;
+    }
+
+    public void setUser(User user) {
+        this.user = user;
     }
 }

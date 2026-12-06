@@ -8,11 +8,13 @@ public class RecordContainerDto {
     private final List<Record> records;
     private final int countActiveRecords;
     private final int countNotActiveRecords;
+    private final String userName;
 
-    public RecordContainerDto(List<Record> records, int countActiveRecords, int countNotActiveRecords) {
+    public RecordContainerDto(int countActiveRecords, List<Record> records, int countNotActiveRecords, String userName) {
         this.countActiveRecords = countActiveRecords;
         this.records = records;
         this.countNotActiveRecords = countNotActiveRecords;
+        this.userName = userName;
     }
 
     public int getCountActiveRecords() {
@@ -25,5 +27,9 @@ public class RecordContainerDto {
 
     public List<Record> getRecords() {
         return records;
+    }
+
+    public String getUserName() {
+        return userName;
     }
 }

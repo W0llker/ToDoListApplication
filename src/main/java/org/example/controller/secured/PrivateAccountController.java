@@ -36,7 +36,7 @@ public class PrivateAccountController {
         }
 
         var records = recordService.findAllRecords(filterMode);
-        model.addAttribute("userName", userService.getCurrentUser().getName());
+        model.addAttribute("userName", records.getUserName());
         model.addAttribute("countActive", records.getCountActiveRecords());
         model.addAttribute("countNotActive", records.getCountNotActiveRecords());
         model.addAttribute("records", records.getRecords());
@@ -53,13 +53,13 @@ public class PrivateAccountController {
     public String makeRecordDone(@RequestParam int id,
                                  @RequestParam(name = "filter", required = false) String filterMode) {
         recordService.updateRecordStatus(id, RecordStatus.DONE);
-        return "redirect:/account" + ((filterMode != null && filterMode.isBlank()) ? "?filter=" + filterMode : "");
+        return "redirect:/account" + ((filterMode != null && !filterMode.isBlank()) ? "?filter=" + filterMode : "");
     }
 
     @PostMapping(value = "/delete-record")
     public String deleteRecord(QueryParameters parameters) {
         recordService.deleteRecord(parameters.getId());
-        return "redirect:/account" + ((parameters.getFilter() != null && parameters.getFilter().isBlank()) ? "?filter=" + parameters.getFilter() : "");
+        return "redirect:/account" + ((parameters.getFilter() != null && !parameters.getFilter().isBlank()) ? "?filter=" + parameters.getFilter() : "");
     }
 }
 

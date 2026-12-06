@@ -14,14 +14,11 @@ import org.springframework.web.bind.annotation.RequestMapping;
 public class GlobalExceptionHandler implements ErrorController {
     @RequestMapping("/error")
     public String redirectToSpecificErrorPage(HttpServletResponse response) {
-        switch (HttpStatus.valueOf(response.getStatus())) {
-            case FORBIDDEN:
-                return "redirect:/error/403";
-            case NOT_FOUND:
-                return "redirect:/error/404";
-            default:
-                return "redirect:/error/500";
-        }
+        return switch (HttpStatus.valueOf(response.getStatus())) {
+            case FORBIDDEN -> "redirect:/error/403";
+            case NOT_FOUND -> "redirect:/error/404";
+            default -> "redirect:/error/500";
+        };
     }
 
     @RequestMapping("/error/500")
@@ -29,7 +26,7 @@ public class GlobalExceptionHandler implements ErrorController {
         return "common-error-page";
     }
 
-    @RequestMapping("/error/403")
+    @RequestMapping(value = "/error/403")
     public String getForbiddenErrorPage() {
         return "forbidden-error-page";
     }
