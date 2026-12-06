@@ -2,9 +2,10 @@
 <html xmlns:th="http://www.thymeleaf.org">
 <head>
     <title>ToDo List</title>
-    <link href="/static/account-page.css" rel="stylesheet">
+    <link href="/account-page.css" rel="stylesheet">
 </head>
 <body>
+<div th:replace="header-fragment.html :: header-fragment (userName=${userName})"></div>
 <div class="page-wrapper">
     <div class="container">
         <div class="header-container">
@@ -12,7 +13,7 @@
                 <h2>ToDo List</h2>
             </div>
             <div class="header__statistics">
-                <span>[[${countActive}]] more to do, [[${countNotActive}]] done</span>
+                <span>[[${countActive}]] more to do, [[${countNotActive}]] done, visits = [[${visitsCounter}]]</span>
             </div>
         </div>
         <div class="filter-container">

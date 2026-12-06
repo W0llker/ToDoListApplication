@@ -47,6 +47,9 @@ public class SecurityConfig {
                 .logout(httpSecurityLogoutConfigurer ->
                         httpSecurityLogoutConfigurer
                                 .logoutUrl("/logout").permitAll())
+//
+//                .sessionManagement(httpSecuritySessionManagementConfigurer ->
+//                        httpSecuritySessionManagementConfigurer)
                 .build();
     }
 

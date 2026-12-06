@@ -1,7 +1,10 @@
 package org.example.controller.secured;
 
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpSession;
 import org.example.entity.RecordStatus;
 import org.example.service.RecordService;
+import org.example.service.UserService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -10,16 +13,30 @@ import org.springframework.web.bind.annotation.*;
 @Controller
 @RequestMapping("/account")
 public class PrivateAccountController {
+    private final UserService userService;
     private final RecordService recordService;
 
     @Autowired
-    public PrivateAccountController(RecordService recordService) {
+    public PrivateAccountController(RecordService recordService, UserService userService) {
         this.recordService = recordService;
+        this.userService = userService;
     }
 
     @GetMapping
-    public String getMainPage(Model model, @RequestParam(name = "filter", required = false) String filterMode) {
+    public String getMainPage(HttpServletRequest request, Model model, @RequestParam(name = "filter", required = false) String filterMode) {
+        HttpSession session = request.getSession();
+        var counter = session.getAttribute("visitsCounter");
+
+        if (counter != null) {
+            session.setAttribute("visitsCounter", (Integer) counter + 1);
+            model.addAttribute("visitsCounter", (Integer) counter);
+        } else {
+            session.setAttribute("visitsCounter", 1);
+            model.addAttribute("visitsCounter", 0);
+        }
+
         var records = recordService.findAllRecords(filterMode);
+        model.addAttribute("userName", userService.getCurrentUser().getName());
         model.addAttribute("countActive", records.getCountActiveRecords());
         model.addAttribute("countNotActive", records.getCountNotActiveRecords());
         model.addAttribute("records", records.getRecords());
