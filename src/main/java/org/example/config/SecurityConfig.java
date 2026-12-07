@@ -43,15 +43,16 @@ public class SecurityConfig {
                                 .requestMatchers("/", "/registration", "/login", "/error", "/error/**").permitAll()
                                 .requestMatchers("/*.css", "/*.js", "/*.ico", "/*.png", "/*.svg",
                                         "/images/**", "/webjars/**").permitAll()
-                                .requestMatchers("/account/**").hasAnyRole("ADMIN", "USER")
-                                .requestMatchers("/admin/**").hasRole("ADMIN")
+                                .requestMatchers("/account/**").hasAnyRole("ADMIN", "USER", "SUPER_ADMIN")
+                                .requestMatchers("/admin/**").hasAnyRole("ADMIN", "SUPER_ADMIN")
+                                .requestMatchers("/super-admin/**").hasRole("SUPER_ADMIN")
                                 .anyRequest().authenticated())
 
                 .formLogin(formLogin ->
                         formLogin
                                 .loginPage("/login").permitAll()
                                 .usernameParameter("email")
-                                .defaultSuccessUrl("/account", true))
+                                .defaultSuccessUrl("/account"))
 
                 .logout(logout ->
                         logout

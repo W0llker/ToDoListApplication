@@ -67,10 +67,13 @@ public class PublicAuthorizationController {
 
         Authentication authentication = authenticationManager.authenticate(
                 UsernamePasswordAuthenticationToken.unauthenticated(email, password));
-        // Сохраняем наш
+        // 1. Создаём новый пустой SecurityContext
         SecurityContext context = SecurityContextHolder.createEmptyContext();
+        // 2. Кладём в него успешно аутентифицированного пользователя
         context.setAuthentication(authentication);
+        // 3. Привязываем контекст к текущему запросу
         SecurityContextHolder.setContext(context);
+        // позволяет авторизацию сохранять между запросами
         securityContextRepository.saveContext(context, request, response);
 
         return "redirect:/account";
