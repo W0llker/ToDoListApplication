@@ -17,7 +17,7 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
 @ExtendWith(SpringExtension.class)
 @SpringBootTest
 // конфигурирует MockMvc, но можно использовать специальную аннотацию
-//@WebMvcTest("имяКонтроллера")
+//@WebMvcTest("имяКонтроллера") и больше аннотаций не нужно
 @AutoConfigureMockMvc
 public class ControllerTest {
     @Autowired
