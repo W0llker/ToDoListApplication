@@ -2,11 +2,14 @@ package org.example.entity;
 
 import jakarta.persistence.*;
 import lombok.Data;
+import lombok.ToString;
+import org.hibernate.annotations.processing.Exclude;
 
 import java.util.List;
 
 @Entity
 @Table(name = "users")
+@ToString(exclude = "records")
 @Data
 public class User {
 
