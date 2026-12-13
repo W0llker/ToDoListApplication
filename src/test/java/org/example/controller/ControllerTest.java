@@ -16,7 +16,8 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
 // хз наверное поднимает Spring контекст
 @ExtendWith(SpringExtension.class)
 @SpringBootTest
-// конфигурирует MockMvc
+// конфигурирует MockMvc, но можно использовать специальную аннотацию
+//@WebMvcTest("имяКонтроллера")
 @AutoConfigureMockMvc
 public class ControllerTest {
     @Autowired
